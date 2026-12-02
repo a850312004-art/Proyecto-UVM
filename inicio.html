@@ -1,0 +1,1198 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Igualdad Global — Juntos por un futuro equitativo</title>
+    <!-- Carga de Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Tipografía Inter y Playfair Display para acentos editoriales -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+    <!-- Iconos FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        pastel: {
+                            50: '#FDF2F5',
+                            100: '#FCE4EC',
+                            200: '#F8BBD0',
+                            300: '#F48FB1',
+                            400: '#EC407A',
+                        },
+                        gold: {
+                            light: '#F3E5AB',
+                            DEFAULT: '#D4AF37',
+                            dark: '#AA820A',
+                        },
+                        silver: {
+                            light: '#F3F4F6',
+                            DEFAULT: '#C0C0C0',
+                            dark: '#8E9297',
+                        },
+                        ink: '#2D2A2E'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #FDF2F5;
+            color: #2D2A2E;
+            overflow-x: hidden;
+        }
+
+        /* Degradados metálicos dorado y plateado */
+        .gold-gradient {
+            background: linear-gradient(135deg, #E5C564 0%, #D4AF37 50%, #AA820A 100%);
+        }
+        .gold-text-gradient {
+            background: linear-gradient(135deg, #C89E31 0%, #AA820A 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .silver-border {
+            border: 1.5px solid #C0C0C0;
+            box-shadow: 0 4px 20px -2px rgba(192, 192, 192, 0.25);
+        }
+        .gold-border {
+            border: 1.5px solid #D4AF37;
+            box-shadow: 0 8px 24px -4px rgba(212, 175, 55, 0.2);
+        }
+        .card-hover {
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+        .card-hover:hover {
+            transform: translateY(-6px);
+            border-color: #D4AF37;
+            box-shadow: 0 14px 28px -6px rgba(212, 175, 55, 0.25);
+        }
+
+        /* Animación flotante suave para avatares kawaii y balanza */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+        }
+        .animate-float {
+            animation: floatSlow 4s ease-in-out infinite;
+        }
+        .animate-float-delay {
+            animation: floatSlow 4.5s ease-in-out 1s infinite;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-pastel-200 selection:text-ink">
+
+    <!-- =========================================================================
+         1. HEADER Y NAVEGACIÓN RESPONSIVA
+    ========================================================================== -->
+    <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-silver shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logotipo Vectorial Personalizado -->
+                <a href="#inicio" class="flex items-center gap-3 group">
+                    <div class="w-14 h-14 rounded-full bg-pastel-50 border border-gold flex items-center justify-center p-1 shadow-sm group-hover:scale-105 transition-transform">
+                        <svg viewBox="0 0 220 220" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logotipo Igualdad Global">
+                            <defs>
+                                <linearGradient id="logoGold" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#E7CA6B"/>
+                                    <stop offset="50%" stop-color="#D4AF37"/>
+                                    <stop offset="100%" stop-color="#AA820A"/>
+                                </linearGradient>
+                                <linearGradient id="logoSilver" x1="100%" y1="0%" x2="0%" y2="100%">
+                                    <stop offset="0%" stop-color="#E5E7EB"/>
+                                    <stop offset="50%" stop-color="#9CA3AF"/>
+                                    <stop offset="100%" stop-color="#C0C0C0"/>
+                                </linearGradient>
+                            </defs>
+                            <!-- Aro exterior dorado e interior plateado -->
+                            <circle cx="110" cy="110" r="96" fill="none" stroke="url(#logoGold)" stroke-width="5"/>
+                            <circle cx="110" cy="110" r="86" fill="none" stroke="url(#logoSilver)" stroke-width="3"/>
+                            <!-- Laureles -->
+                            <g fill="url(#logoGold)" opacity="0.9">
+                                <ellipse cx="52" cy="122" rx="5" ry="11" transform="rotate(-35 52 122)"/>
+                                <ellipse cx="48" cy="102" rx="5" ry="11" transform="rotate(-15 48 102)"/>
+                                <ellipse cx="54" cy="82" rx="5" ry="11" transform="rotate(10 54 82)"/>
+                                <ellipse cx="66" cy="65" rx="5" ry="11" transform="rotate(30 66 65)"/>
+                            </g>
+                            <g fill="url(#logoSilver)" opacity="0.9">
+                                <ellipse cx="168" cy="122" rx="5" ry="11" transform="rotate(35 168 122)"/>
+                                <ellipse cx="172" cy="102" rx="5" ry="11" transform="rotate(15 172 102)"/>
+                                <ellipse cx="166" cy="82" rx="5" ry="11" transform="rotate(-10 166 82)"/>
+                                <ellipse cx="154" cy="65" rx="5" ry="11" transform="rotate(-30 154 65)"/>
+                            </g>
+                            <!-- Figuras humanas entrelazadas -->
+                            <circle cx="92" cy="74" r="9" fill="#F48FB1"/>
+                            <path d="M 70 112 C 84 106, 92 92, 110 70 C 108 90, 100 108, 110 130 C 115 142, 106 155, 90 162 C 98 150, 100 138, 92 124 Z" fill="#F48FB1"/>
+                            <circle cx="128" cy="72" r="9" fill="url(#logoGold)"/>
+                            <path d="M 150 68 C 146 88, 136 102, 130 118 C 136 134, 132 150, 114 162 C 122 148, 124 134, 116 120 C 108 106, 112 90, 126 82 Z" fill="url(#logoGold)"/>
+                            <!-- Destello superior -->
+                            <polygon points="110,42 113,49 120,52 113,55 110,62 107,55 100,52 107,49" fill="#D4AF37"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="block text-lg sm:text-xl font-extrabold tracking-tight gold-text-gradient leading-none">
+                            IGUALDAD GLOBAL
+                        </span>
+                        <span class="block text-xs text-gray-500 font-medium mt-1">
+                            Juntos por un futuro equitativo
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Menú de Escritorio -->
+                <nav class="hidden md:flex items-center space-x-7 text-sm font-semibold text-ink">
+                    <a href="#inicio" class="hover:text-gold-dark transition-colors">Inicio</a>
+                    <a href="#nosotros" class="hover:text-gold-dark transition-colors">Nosotros</a>
+                    <a href="#desarrollo" class="hover:text-gold-dark transition-colors">Desarrollo</a>
+                    <a href="#educacion" class="hover:text-gold-dark transition-colors">Aprende (ODS 5)</a>
+                    <a href="#resenas" class="hover:text-gold-dark transition-colors">Reseñas</a>
+                    <a href="#contacto" class="px-5 py-2.5 rounded-full gold-gradient text-white shadow-sm hover:opacity-95 transition-opacity">
+                        Contacto
+                    </a>
+                </nav>
+
+                <!-- Botón Menú Móvil -->
+                <button id="mobile-menu-btn" aria-label="Abrir menú" class="md:hidden p-2.5 rounded-xl border border-silver text-ink hover:bg-pastel-100 transition-colors">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Menú Desplegable Móvil -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-silver px-4 pt-2 pb-5 space-y-2 shadow-lg">
+            <a href="#inicio" class="block px-3 py-2 rounded-lg font-medium hover:bg-pastel-100">Inicio</a>
+            <a href="#nosotros" class="block px-3 py-2 rounded-lg font-medium hover:bg-pastel-100">Nosotros</a>
+            <a href="#desarrollo" class="block px-3 py-2 rounded-lg font-medium hover:bg-pastel-100">Desarrollo</a>
+            <a href="#educacion" class="block px-3 py-2 rounded-lg font-medium hover:bg-pastel-100">Aprende (ODS 5)</a>
+            <a href="#resenas" class="block px-3 py-2 rounded-lg font-medium hover:bg-pastel-100">Reseñas</a>
+            <a href="#contacto" class="block px-3 py-2 rounded-lg font-bold text-center gold-gradient text-white mt-2">Contacto</a>
+        </div>
+    </header>
+
+    <!-- =========================================================================
+         2. HERO SECTION (PROPUESTA DE VALOR + ILUSTRACIÓN BALANZA DE EQUIDAD)
+    ========================================================================== -->
+    <section id="inicio" class="relative pt-12 pb-20 lg:pt-20 lg:pb-28 overflow-hidden">
+        <!-- Círculos decorativos de fondo -->
+        <div class="absolute -top-24 -left-24 w-96 h-96 rounded-full bg-pastel-100/80 blur-3xl pointer-events-none"></div>
+        <div class="absolute top-32 -right-24 w-80 h-80 rounded-full bg-gold-light/40 blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Columna de Texto -->
+                <div class="lg:col-span-6 space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-gold text-xs font-bold uppercase tracking-wider text-gold-dark shadow-2xs">
+                        <i class="fa-solid fa-sparkles text-gold"></i>
+                        <span>Objetivo de Desarrollo Sostenible 5</span>
+                    </div>
+
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-ink tracking-tight leading-tight">
+                        Construyendo un mundo con las <span class="font-serif italic gold-text-gradient">mismas oportunidades</span> para todas y todos
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-gray-600 leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                        La igualdad de género no es solo un derecho humano fundamental, sino la base necesaria para conseguir un mundo pacífico, próspero y sostenible. Impulsamos educación, liderazgo y corresponsabilidad social.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="#desarrollo" class="w-full sm:w-auto px-8 py-3.5 rounded-full gold-gradient text-white font-bold text-sm shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2">
+                            <span>Explorar Iniciativas</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                        <a href="#educacion" class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-white border border-silver hover:border-gold text-ink font-semibold text-sm transition-all flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-brain text-pastel-300"></i>
+                            <span>Pon a prueba tus conocimientos</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Columna de Ilustración Vectorial SVG (Balanza de Igualdad de Género) -->
+                <div class="lg:col-span-6 flex justify-center">
+                    <div class="w-full max-w-lg rounded-3xl bg-white p-6 sm:p-8 gold-border animate-float">
+                        <svg viewBox="0 0 600 400" class="w-full h-auto rounded-2xl" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustración de la balanza de igualdad de género">
+                            <defs>
+                                <linearGradient id="heroBg" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#FCE4EC"/>
+                                    <stop offset="100%" stop-color="#F8BBD0"/>
+                                </linearGradient>
+                                <linearGradient id="scaleGold" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#E7CA6B"/>
+                                    <stop offset="50%" stop-color="#D4AF37"/>
+                                    <stop offset="100%" stop-color="#AA820A"/>
+                                </linearGradient>
+                                <linearGradient id="scaleSilver" x1="0%" y1="0%" x2="0%" y2="100%">
+                                    <stop offset="0%" stop-color="#9CA3AF"/>
+                                    <stop offset="100%" stop-color="#4B5563"/>
+                                </linearGradient>
+                            </defs>
+
+                            <!-- Fondo suave rosa pastel -->
+                            <rect width="600" height="400" rx="20" fill="url(#heroBg)"/>
+                            
+                            <!-- Destellos decorativos -->
+                            <circle cx="95" cy="75" r="4" fill="#FFFFFF" opacity="0.8"/>
+                            <circle cx="515" cy="95" r="5" fill="#D4AF37" opacity="0.7"/>
+                            <circle cx="130" cy="310" r="3.5" fill="#D4AF37" opacity="0.6"/>
+                            <polygon points="480,55 483,63 491,66 483,69 480,77 477,69 469,66 477,63" fill="#FFFFFF"/>
+
+                            <!-- Sombra base -->
+                            <ellipse cx="300" cy="356" rx="150" ry="12" fill="#E49AB2" opacity="0.55"/>
+
+                            <!-- Base y columna de la balanza en plateado oscuro elegante -->
+                            <rect x="190" y="336" width="220" height="16" rx="8" fill="#2D2A2E"/>
+                            <path d="M 215 336 C 230 310, 370 310, 385 336 Z" fill="url(#scaleGold)"/>
+                            <polygon points="291,72 309,72 315,316 285,316" fill="#2D2A2E"/>
+                            <circle cx="300" cy="54" r="11" fill="url(#scaleGold)"/>
+                            <rect x="280" y="72" width="40" height="7" rx="3.5" fill="url(#scaleGold)"/>
+
+                            <!-- Brazo equilibrado horizontal -->
+                            <path d="M 115 104 C 155 120, 225 96, 300 96 C 375 96, 445 120, 485 104 C 490 112, 478 124, 460 124 C 415 124, 360 112, 300 112 C 240 112, 185 124, 140 124 C 122 124, 110 112, 115 104 Z" fill="#2D2A2E"/>
+                            <circle cx="300" cy="104" r="9" fill="url(#scaleGold)" stroke="#FFFFFF" stroke-width="2.5"/>
+
+                            <!-- Cuerdas Izquierda -->
+                            <circle cx="150" cy="126" r="6" fill="none" stroke="url(#scaleGold)" stroke-width="3"/>
+                            <line x1="150" y1="132" x2="88" y2="262" stroke="#2D2A2E" stroke-width="2.5"/>
+                            <line x1="150" y1="132" x2="150" y2="262" stroke="#2D2A2E" stroke-width="2.5"/>
+                            <line x1="150" y1="132" x2="212" y2="262" stroke="#2D2A2E" stroke-width="2.5"/>
+
+                            <!-- Símbolo Masculino (Blanco con borde suave) -->
+                            <g stroke="#FFFFFF" stroke-width="14" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="138" cy="218" r="32"/>
+                                <line x1="160" y1="196" x2="188" y2="168"/>
+                                <polyline points="166,168 188,168 188,190"/>
+                            </g>
+
+                            <!-- Platillo Izquierdo Dorado -->
+                            <path d="M 78 262 L 222 262 C 215 288, 85 288, 78 262 Z" fill="url(#scaleGold)"/>
+                            <rect x="75" y="258" width="150" height="7" rx="3.5" fill="#E7CA6B"/>
+
+                            <!-- Cuerdas Derecha -->
+                            <circle cx="450" cy="126" r="6" fill="none" stroke="url(#scaleGold)" stroke-width="3"/>
+                            <line x1="450" y1="132" x2="388" y2="262" stroke="#2D2A2E" stroke-width="2.5"/>
+                            <line x1="450" y1="132" x2="450" y2="262" stroke="#2D2A2E" stroke-width="2.5"/>
+                            <line x1="450" y1="132" x2="512" y2="262" stroke="#2D2A2E" stroke-width="2.5"/>
+
+                            <!-- Símbolo Femenino (Blanco) -->
+                            <g stroke="#FFFFFF" stroke-width="14" fill="none" stroke-linecap="round">
+                                <circle cx="450" cy="188" r="32"/>
+                                <line x1="450" y1="220" x2="450" y2="256"/>
+                                <line x1="428" y1="240" x2="472" y2="240"/>
+                            </g>
+
+                            <!-- Platillo Derecho Dorado -->
+                            <path d="M 378 262 L 522 262 C 515 288, 385 288, 378 262 Z" fill="url(#scaleGold)"/>
+                            <rect x="375" y="258" width="150" height="7" rx="3.5" fill="#E7CA6B"/>
+                        </svg>
+                        <div class="mt-4 flex items-center justify-between text-xs text-gray-500 px-1">
+                            <span class="font-semibold text-ink"><i class="fa-solid fa-scale-balanced text-gold mr-1.5"></i>Equidad y Justicia Social</span>
+                            <span>100% Derechos Compartidos</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================================
+         3. SECCIÓN "NOSOTROS" (MISIÓN + AVATARES KAWAII DE LOS 3 INTEGRANTES)
+    ========================================================================== -->
+    <section id="nosotros" class="py-20 bg-white border-y border-silver">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Encabezado de Sección -->
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-xs font-bold uppercase tracking-widest text-gold-dark">Quiénes Somos</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-ink mt-2">
+                    Nuestro Equipo en <span class="gold-text-gradient">Igualdad Global</span>
+                </h2>
+                <p class="text-gray-600 mt-4 text-base sm:text-lg leading-relaxed">
+                    Somos una colectiva multidisciplinaria comprometida con derribar estereotipos de género mediante educación accesible, tecnología inclusiva y participación comunitaria.
+                </p>
+            </div>
+
+            <!-- Misión y Visión en 2 Tarjetas Elegantes -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-16">
+                <div class="p-7 rounded-2xl bg-pastel-50 silver-border flex items-start gap-4">
+                    <div class="w-12 h-12 rounded-2xl gold-gradient text-white flex items-center justify-center shrink-0 text-xl shadow-sm">
+                        <i class="fa-solid fa-heart"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-bold text-ink">Nuestra Misión</h3>
+                        <p class="text-sm text-gray-600 mt-1.5 leading-relaxed">
+                            Promover la igualdad sustantiva entre mujeres y hombres a través de herramientas pedagógicas, espacios seguros de diálogo y programas que eliminen las brechas sociales y laborales.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="p-7 rounded-2xl bg-pastel-50 silver-border flex items-start gap-4">
+                    <div class="w-12 h-12 rounded-2xl bg-white border-2 border-gold text-gold-dark flex items-center justify-center shrink-0 text-xl shadow-sm">
+                        <i class="fa-solid fa-eye"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-bold text-ink">Nuestra Visión</h3>
+                        <p class="text-sm text-gray-600 mt-1.5 leading-relaxed">
+                            Consolidarnos como una red referente en Latinoamérica donde cada niña, niño, mujer y hombre desarrolle su máximo potencial sin limitaciones impuestas por su género.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Grid de 3 Integrantes con Avatares Kawaii Personalizados -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                
+                <!-- INTEGRANTE 1: MYA NUTELLA (Mujer - Avatar Kawaii) -->
+                <article class="rounded-3xl bg-pastel-50/70 p-7 silver-border card-hover flex flex-col items-center text-center relative overflow-hidden">
+                    <div class="absolute top-3 right-3 px-3 py-1 rounded-full bg-white border border-gold text-[11px] font-bold text-gold-dark">
+                        Fundadora
+                    </div>
+
+                    <!-- Avatar Kawaii SVG: Mya Nutella -->
+                    <div class="w-40 h-40 rounded-full bg-white border-4 border-gold shadow-md p-2 mb-5 animate-float">
+                        <svg viewBox="0 0 200 200" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Avatar kawaii de Mya Nutella">
+                            <!-- Fondo circular pastel -->
+                            <circle cx="100" cy="100" r="92" fill="#FCE4EC"/>
+                            <!-- Cabello trasero largo castaño dulce -->
+                            <path d="M 42 110 C 35 155, 50 185, 100 185 C 150 185, 165 155, 158 110 C 155 60, 130 35, 100 35 C 70 35, 45 60, 42 110 Z" fill="#5D4037"/>
+                            <!-- Ropa/Vestido pastel con cuello dorado -->
+                            <path d="M 62 178 C 65 148, 135 148, 138 178 Z" fill="#F48FB1"/>
+                            <path d="M 82 152 L 100 166 L 118 152" fill="none" stroke="#D4AF37" stroke-width="4" stroke-linecap="round"/>
+                            <!-- Cuello -->
+                            <rect x="91" y="136" width="18" height="18" rx="8" fill="#FFE0D2"/>
+                            <!-- Cabeza chibi redondeada -->
+                            <circle cx="100" cy="102" r="44" fill="#FFE0D2"/>
+                            <!-- Flequillo kawaii -->
+                            <path d="M 55 96 C 58 55, 142 55, 145 96 C 135 76, 122 86, 114 74 C 105 88, 92 88, 84 74 C 74 86, 63 78, 55 96 Z" fill="#5D4037"/>
+                            <!-- Moñito dorado kawaii arriba -->
+                            <path d="M 126 52 C 118 42, 110 52, 124 58 C 110 64, 118 74, 126 64 C 134 74, 142 64, 128 58 C 142 52, 134 42, 126 52 Z" fill="#D4AF37"/>
+                            <circle cx="126" cy="58" r="3.5" fill="#FFFFFF"/>
+                            <!-- Ojos grandes brillantes kawaii -->
+                            <ellipse cx="83" cy="106" rx="7.5" ry="9" fill="#2D2A2E"/>
+                            <circle cx="80.5" cy="102" r="3" fill="#FFFFFF"/>
+                            <circle cx="85" cy="109" r="1.5" fill="#FFFFFF"/>
+                            <ellipse cx="117" cy="106" rx="7.5" ry="9" fill="#2D2A2E"/>
+                            <circle cx="114.5" cy="102" r="3" fill="#FFFFFF"/>
+                            <circle cx="119" cy="109" r="1.5" fill="#FFFFFF"/>
+                            <!-- Pestañas tiernas -->
+                            <path d="M 74 100 L 77 102 M 126 100 L 123 102" stroke="#2D2A2E" stroke-width="2" stroke-linecap="round"/>
+                            <!-- Mejillas sonrosadas -->
+                            <ellipse cx="72" cy="117" rx="7" ry="4" fill="#F48FB1" opacity="0.65"/>
+                            <ellipse cx="128" cy="117" rx="7" ry="4" fill="#F48FB1" opacity="0.65"/>
+                            <!-- Boquita kawaii estilo gato/sonrisa (w) -->
+                            <path d="M 93 119 Q 96.5 124 100 119 Q 103.5 124 107 119" fill="none" stroke="#8D4E5B" stroke-width="2.3" stroke-linecap="round"/>
+                            <!-- Destellos alrededor -->
+                            <polygon points="44,64 46,69 51,71 46,73 44,78 42,73 37,71 42,69" fill="#D4AF37"/>
+                        </svg>
+                    </div>
+
+                    <h3 class="text-xl font-extrabold text-ink">Mya Nutella</h3>
+                    <p class="text-xs font-bold uppercase tracking-wider text-pastel-400 mt-1">
+                        Directora de Estrategia Social
+                    </p>
+                    <p class="text-sm text-gray-600 mt-3 leading-relaxed">
+                        Licenciada en Ciencias Sociales (24 años). Lidera las campañas comunitarias de sensibilización y coordina alianzas con escuelas para erradicar los roles de género desde la infancia.
+                    </p>
+                    <div class="mt-5 pt-4 border-t border-silver/60 w-full flex items-center justify-center gap-3 text-xs text-gray-500">
+                        <span class="px-2.5 py-1 rounded-full bg-white border border-silver">Liderazgo</span>
+                        <span class="px-2.5 py-1 rounded-full bg-white border border-silver">Talleres</span>
+                    </div>
+                </article>
+
+                <!-- INTEGRANTE 2: NOHÉ NOEAH (Hombre - Avatar Kawaii) -->
+                <article class="rounded-3xl bg-pastel-50/70 p-7 silver-border card-hover flex flex-col items-center text-center relative overflow-hidden">
+                    <div class="absolute top-3 right-3 px-3 py-1 rounded-full bg-white border border-silver-dark text-[11px] font-bold text-gray-700">
+                        Co-fundador
+                    </div>
+
+                    <!-- Avatar Kawaii SVG: Nohé Noeah -->
+                    <div class="w-40 h-40 rounded-full bg-white border-4 border-silver shadow-md p-2 mb-5 animate-float-delay">
+                        <svg viewBox="0 0 200 200" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Avatar kawaii de Nohé Noeah">
+                            <!-- Fondo circular plateado/pastel suave -->
+                            <circle cx="100" cy="100" r="92" fill="#F3F4F6"/>
+                            <!-- Suéter cómodo plateado/azul grisáceo con detalle dorado -->
+                            <path d="M 60 178 C 64 146, 136 146, 140 178 Z" fill="#8E9297"/>
+                            <path d="M 84 150 L 100 163 L 116 150" fill="none" stroke="#FCE4EC" stroke-width="4" stroke-linecap="round"/>
+                            <!-- Cuello -->
+                            <rect x="91" y="136" width="18" height="18" rx="8" fill="#FDE2D4"/>
+                            <!-- Cabeza chibi -->
+                            <circle cx="100" cy="102" r="43" fill="#FDE2D4"/>
+                            <!-- Cabello kawaii despeinado con mechón tierno -->
+                            <path d="M 56 96 C 55 54, 145 54, 144 96 C 138 78, 126 74, 114 82 C 104 68, 92 72, 82 82 C 70 74, 62 80, 56 96 Z" fill="#374151"/>
+                            <!-- Mechón antena (ahoge) kawaii -->
+                            <path d="M 100 58 C 96 42, 112 38, 114 50 C 107 49, 104 54, 104 58 Z" fill="#374151"/>
+                            <!-- Lentes redondos plateados/dorados kawaii -->
+                            <circle cx="82" cy="106" r="13" fill="none" stroke="#D4AF37" stroke-width="2.5"/>
+                            <circle cx="118" cy="106" r="13" fill="none" stroke="#D4AF37" stroke-width="2.5"/>
+                            <line x1="95" y1="106" x2="105" y2="106" stroke="#D4AF37" stroke-width="2.5"/>
+                            <!-- Ojos grandes brillantes kawaii -->
+                            <ellipse cx="82" cy="106" rx="6.5" ry="8" fill="#2D2A2E"/>
+                            <circle cx="80" cy="103" r="2.6" fill="#FFFFFF"/>
+                            <ellipse cx="118" cy="106" rx="6.5" ry="8" fill="#2D2A2E"/>
+                            <circle cx="116" cy="103" r="2.6" fill="#FFFFFF"/>
+                            <!-- Mejillas sonrosadas -->
+                            <ellipse cx="70" cy="118" rx="6.5" ry="3.8" fill="#F48FB1" opacity="0.6"/>
+                            <ellipse cx="130" cy="118" rx="6.5" ry="3.8" fill="#F48FB1" opacity="0.6"/>
+                            <!-- Sonrisa amable -->
+                            <path d="M 92 121 Q 100 128 108 121" fill="none" stroke="#7F4F52" stroke-width="2.3" stroke-linecap="round"/>
+                            <!-- Corazoncito pastel flotante -->
+                            <path d="M 152 68 C 152 64, 146 64, 146 68 C 146 64, 140 64, 140 68 C 140 73, 146 77, 146 77 C 146 77, 152 73, 152 68 Z" fill="#F48FB1"/>
+                        </svg>
+                    </div>
+
+                    <h3 class="text-xl font-extrabold text-ink">Nohé Noeah</h3>
+                    <p class="text-xs font-bold uppercase tracking-wider text-gray-500 mt-1">
+                        Coordinador de Educación y Contenido
+                    </p>
+                    <p class="text-sm text-gray-600 mt-3 leading-relaxed">
+                        Pedagogo y creador de contenido educativo (25 años). Diseña guías didácticas sobre nuevas masculinidades, corresponsabilidad en el hogar y lenguaje incluyente.
+                    </p>
+                    <div class="mt-5 pt-4 border-t border-silver/60 w-full flex items-center justify-center gap-3 text-xs text-gray-500">
+                        <span class="px-2.5 py-1 rounded-full bg-white border border-silver">Pedagogía</span>
+                        <span class="px-2.5 py-1 rounded-full bg-white border border-silver">Guías</span>
+                    </div>
+                </article>
+
+                <!-- INTEGRANTE 3: ZAID ZIDA (Hombre - Avatar Kawaii) -->
+                <article class="rounded-3xl bg-pastel-50/70 p-7 silver-border card-hover flex flex-col items-center text-center relative overflow-hidden">
+                    <div class="absolute top-3 right-3 px-3 py-1 rounded-full bg-white border border-gold text-[11px] font-bold text-gold-dark">
+                        Co-fundador
+                    </div>
+
+                    <!-- Avatar Kawaii SVG: Zaid Zida -->
+                    <div class="w-40 h-40 rounded-full bg-white border-4 border-gold shadow-md p-2 mb-5 animate-float">
+                        <svg viewBox="0 0 200 200" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Avatar kawaii de Zaid Zida">
+                            <!-- Fondo circular rosa pastel suave -->
+                            <circle cx="100" cy="100" r="92" fill="#FCE4EC"/>
+                            <!-- Sudadera moderna con detalles dorados -->
+                            <path d="M 60 178 C 64 146, 136 146, 140 178 Z" fill="#2D2A2E"/>
+                            <line x1="93" y1="154" x2="93" y2="174" stroke="#D4AF37" stroke-width="2.5" stroke-linecap="round"/>
+                            <line x1="107" y1="154" x2="107" y2="174" stroke="#D4AF37" stroke-width="2.5" stroke-linecap="round"/>
+                            <!-- Cuello -->
+                            <rect x="91" y="136" width="18" height="18" rx="8" fill="#F9D5C1"/>
+                            <!-- Audífonos kawaii plateados y dorados -->
+                            <path d="M 53 102 C 53 60, 147 60, 147 102" fill="none" stroke="#C0C0C0" stroke-width="6"/>
+                            <rect x="46" y="92" width="12" height="24" rx="6" fill="#D4AF37"/>
+                            <rect x="142" y="92" width="12" height="24" rx="6" fill="#D4AF37"/>
+                            <!-- Cabeza chibi -->
+                            <circle cx="100" cy="102" r="43" fill="#F9D5C1"/>
+                            <!-- Cabello corto rizado/texturizado kawaii -->
+                            <path d="M 57 94 C 57 56, 143 56, 143 94 C 134 80, 122 84, 112 76 C 100 85, 88 76, 78 84 C 68 80, 62 86, 57 94 Z" fill="#1F2937"/>
+                            <!-- Ojos grandes brillantes kawaii (uno guiñando alegremente) -->
+                            <ellipse cx="82" cy="106" rx="7" ry="8.5" fill="#2D2A2E"/>
+                            <circle cx="79.5" cy="102.5" r="2.8" fill="#FFFFFF"/>
+                            <circle cx="84" cy="109" r="1.4" fill="#FFFFFF"/>
+                            <!-- Guiño kawaii derecho (^) -->
+                            <path d="M 111 107 Q 118 99 125 107" fill="none" stroke="#2D2A2E" stroke-width="3" stroke-linecap="round"/>
+                            <!-- Mejillas sonrosadas -->
+                            <ellipse cx="71" cy="117" rx="6.5" ry="3.8" fill="#F48FB1" opacity="0.65"/>
+                            <ellipse cx="129" cy="117" rx="6.5" ry="3.8" fill="#F48FB1" opacity="0.65"/>
+                            <!-- Sonrisa abierta alegre -->
+                            <path d="M 93 119 C 93 127, 107 127, 107 119 Z" fill="#F48FB1" stroke="#7F4F52" stroke-width="1.8"/>
+                            <!-- Estrellita dorada -->
+                            <polygon points="154,60 156,65 161,67 156,69 154,74 152,69 147,67 152,65" fill="#D4AF37"/>
+                        </svg>
+                    </div>
+
+                    <h3 class="text-xl font-extrabold text-ink">Zaid Zida</h3>
+                    <p class="text-xs font-bold uppercase tracking-wider text-gold-dark mt-1">
+                        Especialista en Tecnología y Datos
+                    </p>
+                    <p class="text-sm text-gray-600 mt-3 leading-relaxed">
+                        Ingeniero en Sistemas y Analista de Impacto (24 años). Desarrolla las plataformas digitales accesibles y analiza indicadores sobre brecha salarial y participación femenina.
+                    </p>
+                    <div class="mt-5 pt-4 border-t border-silver/60 w-full flex items-center justify-center gap-3 text-xs text-gray-500">
+                        <span class="px-2.5 py-1 rounded-full bg-white border border-silver">Datos</span>
+                        <span class="px-2.5 py-1 rounded-full bg-white border border-silver">Tecnología</span>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================================
+         4. SECCIÓN "DESARROLLO" (CIFRAS CLAVE + CUADRÍCULA DE PROYECTOS FILTRABLE)
+    ========================================================================== -->
+    <section id="desarrollo" class="py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Cifras Clave de Impacto -->
+            <div class="mb-20">
+                <div class="text-center mb-10">
+                    <span class="text-xs font-bold uppercase tracking-widest text-gold-dark">Resultados Medibles</span>
+                    <h2 class="text-3xl font-extrabold text-ink mt-1">Cifras Clave de Nuestro Impacto</h2>
+                </div>
+
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-5">
+                    <div class="bg-white rounded-2xl p-6 text-center gold-border">
+                        <div class="w-12 h-12 mx-auto rounded-full bg-pastel-100 text-gold-dark flex items-center justify-center text-xl mb-3">
+                            <i class="fa-solid fa-chalkboard-user"></i>
+                        </div>
+                        <span class="block text-3xl sm:text-4xl font-extrabold gold-text-gradient">+120</span>
+                        <span class="block text-xs sm:text-sm font-semibold text-gray-600 mt-1">Talleres de Equidad</span>
+                    </div>
+
+                    <div class="bg-white rounded-2xl p-6 text-center silver-border">
+                        <div class="w-12 h-12 mx-auto rounded-full bg-pastel-100 text-pastel-400 flex items-center justify-center text-xl mb-3">
+                            <i class="fa-solid fa-users"></i>
+                        </div>
+                        <span class="block text-3xl sm:text-4xl font-extrabold text-ink">15,400</span>
+                        <span class="block text-xs sm:text-sm font-semibold text-gray-600 mt-1">Personas Alcanzadas</span>
+                    </div>
+
+                    <div class="bg-white rounded-2xl p-6 text-center gold-border">
+                        <div class="w-12 h-12 mx-auto rounded-full bg-pastel-100 text-gold-dark flex items-center justify-center text-xl mb-3">
+                            <i class="fa-solid fa-school"></i>
+                        </div>
+                        <span class="block text-3xl sm:text-4xl font-extrabold gold-text-gradient">45</span>
+                        <span class="block text-xs sm:text-sm font-semibold text-gray-600 mt-1">Escuelas y Alianzas</span>
+                    </div>
+
+                    <div class="bg-white rounded-2xl p-6 text-center silver-border">
+                        <div class="w-12 h-12 mx-auto rounded-full bg-pastel-100 text-pastel-400 flex items-center justify-center text-xl mb-3">
+                            <i class="fa-solid fa-award"></i>
+                        </div>
+                        <span class="block text-3xl sm:text-4xl font-extrabold text-ink">98%</span>
+                        <span class="block text-xs sm:text-sm font-semibold text-gray-600 mt-1">Impacto Positivo</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Proyectos e Iniciativas de Desarrollo -->
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-6">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-widest text-gold-dark">Ejes de Acción</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-ink mt-1">Desarrollo de Proyectos</h2>
+                    <p class="text-gray-600 mt-2 text-sm sm:text-base max-w-xl">
+                        Filtra por área temática y haz clic en cualquier iniciativa para conocer nuestras acciones concretas por la igualdad de género.
+                    </p>
+                </div>
+
+                <!-- Botones de Filtro -->
+                <div class="flex flex-wrap gap-2" id="project-filters">
+                    <button onclick="filterProjects('todos', this)" class="filter-btn px-4 py-2 rounded-full text-xs font-bold gold-gradient text-white shadow-sm cursor-pointer transition-all">
+                        Todos
+                    </button>
+                    <button onclick="filterProjects('educacion', this)" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-white border border-silver text-ink hover:border-gold cursor-pointer transition-all">
+                        Educación
+                    </button>
+                    <button onclick="filterProjects('trabajo', this)" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-white border border-silver text-ink hover:border-gold cursor-pointer transition-all">
+                        Trabajo
+                    </button>
+                    <button onclick="filterProjects('comunidad', this)" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-white border border-silver text-ink hover:border-gold cursor-pointer transition-all">
+                        Comunidad
+                    </button>
+                </div>
+            </div>
+
+            <!-- Cuadrícula de 6 Tarjetas de Desarrollo -->
+            <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+                <!-- Se renderizan dinámicamente con JS para permitir filtros y modal de detalles -->
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================================
+         5. SECCIÓN EDUCATIVA SOBRE IGUALDAD DE GÉNERO + QUIZ INTERACTIVO
+    ========================================================================== -->
+    <section id="educacion" class="py-20 bg-white border-y border-silver">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+                
+                <!-- Columna Izquierda: Pilares de la Igualdad de Género -->
+                <div class="lg:col-span-6 space-y-6">
+                    <span class="text-xs font-bold uppercase tracking-widest text-gold-dark">Información Clave</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-ink">
+                        ¿Qué implica realmente la <span class="gold-text-gradient">Igualdad de Género</span>?
+                    </h2>
+                    <p class="text-gray-600 leading-relaxed">
+                        Significa que todas las personas, sin distinción de género, tengan los mismos derechos, recursos, oportunidades y protecciones. No busca que hombres y mujeres sean idénticos, sino que sus derechos y oportunidades no dependan del sexo con el que nacieron.
+                    </p>
+
+                    <div class="space-y-4 pt-2">
+                        <div class="p-4 rounded-2xl bg-pastel-50 border border-pastel-200 flex gap-4">
+                            <div class="w-10 h-10 rounded-xl bg-white border border-gold text-gold-dark flex items-center justify-center shrink-0 font-bold">1</div>
+                            <div>
+                                <h4 class="font-bold text-ink text-sm">Igualdad Salarial y Laboral</h4>
+                                <p class="text-xs text-gray-600 mt-1">Misma remuneración por trabajo de igual valor y acceso equitativo a puestos directivos y áreas STEM.</p>
+                            </div>
+                        </div>
+
+                        <div class="p-4 rounded-2xl bg-pastel-50 border border-pastel-200 flex gap-4">
+                            <div class="w-10 h-10 rounded-xl bg-white border border-gold text-gold-dark flex items-center justify-center shrink-0 font-bold">2</div>
+                            <div>
+                                <h4 class="font-bold text-ink text-sm">Corresponsabilidad en los Cuidados</h4>
+                                <p class="text-xs text-gray-600 mt-1">Distribución justa de las tareas domésticas y del cuidado familiar entre hombres y mujeres.</p>
+                            </div>
+                        </div>
+
+                        <div class="p-4 rounded-2xl bg-pastel-50 border border-pastel-200 flex gap-4">
+                            <div class="w-10 h-10 rounded-xl bg-white border border-gold text-gold-dark flex items-center justify-center shrink-0 font-bold">3</div>
+                            <div>
+                                <h4 class="font-bold text-ink text-sm">Vida Libre de Violencia y Estereotipos</h4>
+                                <p class="text-xs text-gray-600 mt-1">Garantizar entornos seguros en escuelas, hogares y espacios públicos libres de discriminación.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Columna Derecha: Mini-Quiz Interactivo -->
+                <div class="lg:col-span-6">
+                    <div class="rounded-3xl bg-pastel-50 p-7 sm:p-9 gold-border shadow-md">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3 py-1 rounded-full bg-white border border-gold text-xs font-bold text-gold-dark">
+                                <i class="fa-solid fa-star text-gold mr-1"></i> Quiz Interactivo
+                            </span>
+                            <span id="quiz-progress" class="text-xs font-bold text-gray-500">Pregunta 1 de 3</span>
+                        </div>
+
+                        <h3 id="quiz-question" class="text-xl font-extrabold text-ink mb-5">
+                            Cargando pregunta...
+                        </h3>
+
+                        <div id="quiz-options" class="space-y-3">
+                            <!-- Opciones generadas por JS -->
+                        </div>
+
+                        <!-- Retroalimentación -->
+                        <div id="quiz-feedback" class="hidden mt-5 p-4 rounded-2xl text-sm font-medium"></div>
+
+                        <div class="mt-6 flex items-center justify-between">
+                            <span id="quiz-score-label" class="text-xs font-bold text-gray-500">Puntuación: 0 / 3</span>
+                            <button id="quiz-next-btn" onclick="nextQuizQuestion()" class="hidden px-6 py-2.5 rounded-full gold-gradient text-white text-xs font-bold shadow-sm cursor-pointer">
+                                Siguiente Pregunta <i class="fa-solid fa-arrow-right ml-1"></i>
+                            </button>
+                            <button id="quiz-restart-btn" onclick="restartQuiz()" class="hidden px-6 py-2.5 rounded-full bg-ink text-white text-xs font-bold shadow-sm cursor-pointer">
+                                <i class="fa-solid fa-rotate-right mr-1"></i> Volver a intentar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================================
+         6. SECCIÓN DE RESEÑAS REALES Y CONTACTO
+    ========================================================================== -->
+    <section id="resenas" class="py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <span class="text-xs font-bold uppercase tracking-widest text-gold-dark">Testimonios</span>
+                <h2 class="text-3xl font-extrabold text-ink mt-1">Reseñas de Nuestra Comunidad</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-7 mb-20">
+                <!-- Reseña 1 -->
+                <div class="bg-white rounded-3xl p-7 silver-border">
+                    <div class="flex text-gold text-sm mb-3">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-sm text-gray-600 italic leading-relaxed">
+                        "Los talleres de Mya y Nohé transformaron la dinámica en nuestra preparatoria. Ahora los estudiantes hablan abiertamente sobre respeto y corresponsabilidad."
+                    </p>
+                    <div class="mt-5 pt-4 border-t border-gray-100 flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-pastel-100 text-pastel-400 font-bold flex items-center justify-center text-sm">AM</div>
+                        <div>
+                            <p class="text-sm font-bold text-ink">Ana Sofía Morales</p>
+                            <p class="text-xs text-gray-500">Docente de Preparatoria</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Reseña 2 -->
+                <div class="bg-white rounded-3xl p-7 gold-border">
+                    <div class="flex text-gold text-sm mb-3">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-sm text-gray-600 italic leading-relaxed">
+                        "Gracias a los datos abiertos y asesoría de Zaid, logramos implementar protocolos de igualdad salarial en nuestra empresa local. Excelente equipo."
+                    </p>
+                    <div class="mt-5 pt-4 border-t border-gray-100 flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-gold-light/50 text-gold-dark font-bold flex items-center justify-center text-sm">CR</div>
+                        <div>
+                            <p class="text-sm font-bold text-ink">Carlos Rivera</p>
+                            <p class="text-xs text-gray-500">Coordinador de Recursos Humanos</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Reseña 3 -->
+                <div class="bg-white rounded-3xl p-7 silver-border">
+                    <div class="flex text-gold text-sm mb-3">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-sm text-gray-600 italic leading-relaxed">
+                        "Me encanta lo clara y accesible que es su plataforma. Encontré guías gratuitas muy útiles para compartir con mi familia y vecinos."
+                    </p>
+                    <div class="mt-5 pt-4 border-t border-gray-100 flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-pastel-100 text-pastel-400 font-bold flex items-center justify-center text-sm">LV</div>
+                        <div>
+                            <p class="text-sm font-bold text-ink">Lucía Valenzuela</p>
+                            <p class="text-xs text-gray-500">Voluntaria Comunitaria</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bloque de Contacto -->
+            <div id="contacto" class="rounded-3xl bg-white p-8 sm:p-12 gold-border shadow-lg">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+                    <!-- Información de contacto y redes -->
+                    <div class="lg:col-span-5 space-y-6">
+                        <span class="text-xs font-bold uppercase tracking-widest text-gold-dark">Únete al Cambio</span>
+                        <h2 class="text-3xl font-extrabold text-ink">Contáctanos</h2>
+                        <p class="text-sm text-gray-600 leading-relaxed">
+                            ¿Deseas llevar un taller de igualdad de género a tu escuela, empresa o comunidad? Escríbenos o comunícate directamente con nuestro equipo.
+                        </p>
+
+                        <div class="space-y-4 pt-2">
+                            <div class="flex items-center gap-3.5">
+                                <div class="w-10 h-10 rounded-full bg-pastel-100 text-gold-dark flex items-center justify-center">
+                                    <i class="fa-solid fa-phone"></i>
+                                </div>
+                                <div>
+                                    <span class="block text-xs text-gray-500">Teléfono Directo</span>
+                                    <span class="font-bold text-ink text-sm">+52 33 1234 5678</span>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center gap-3.5">
+                                <div class="w-10 h-10 rounded-full bg-pastel-100 text-gold-dark flex items-center justify-center">
+                                    <i class="fa-solid fa-envelope"></i>
+                                </div>
+                                <div>
+                                    <span class="block text-xs text-gray-500">Correo Institucional</span>
+                                    <span class="font-bold text-ink text-sm">contacto@igualdadglobal.org</span>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center gap-3.5">
+                                <div class="w-10 h-10 rounded-full bg-pastel-100 text-gold-dark flex items-center justify-center">
+                                    <i class="fa-solid fa-location-dot"></i>
+                                </div>
+                                <div>
+                                    <span class="block text-xs text-gray-500">Sede</span>
+                                    <span class="font-bold text-ink text-sm">Guadalajara, Jalisco, México</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Redes Sociales -->
+                        <div class="pt-4">
+                            <span class="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-3">Síguenos en redes</span>
+                            <div class="flex items-center gap-3">
+                                <a href="#contacto" onclick="showToast('Abriendo Instagram oficial: @IgualdadGlobal')" aria-label="Instagram" class="w-10 h-10 rounded-full bg-pastel-50 border border-silver hover:border-gold text-ink hover:text-gold-dark flex items-center justify-center transition-colors">
+                                    <i class="fa-brands fa-instagram text-lg"></i>
+                                </a>
+                                <a href="#contacto" onclick="showToast('Abriendo Facebook oficial: /IgualdadGlobal')" aria-label="Facebook" class="w-10 h-10 rounded-full bg-pastel-50 border border-silver hover:border-gold text-ink hover:text-gold-dark flex items-center justify-center transition-colors">
+                                    <i class="fa-brands fa-facebook-f text-lg"></i>
+                                </a>
+                                <a href="#contacto" onclick="showToast('Abriendo X (Twitter): @IgualdadGlobal')" aria-label="X Twitter" class="w-10 h-10 rounded-full bg-pastel-50 border border-silver hover:border-gold text-ink hover:text-gold-dark flex items-center justify-center transition-colors">
+                                    <i class="fa-brands fa-x-twitter text-lg"></i>
+                                </a>
+                                <a href="#contacto" onclick="showToast('Abriendo TikTok educativo: @IgualdadGlobal')" aria-label="TikTok" class="w-10 h-10 rounded-full bg-pastel-50 border border-silver hover:border-gold text-ink hover:text-gold-dark flex items-center justify-center transition-colors">
+                                    <i class="fa-brands fa-tiktok text-lg"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Formulario Funcional -->
+                    <div class="lg:col-span-7 bg-pastel-50/70 rounded-2xl p-6 sm:p-8 border border-silver">
+                        <form id="contact-form" onsubmit="handleContactSubmit(event)" class="space-y-4">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="name" class="block text-xs font-bold text-ink mb-1.5">Nombre completo</label>
+                                    <input type="text" id="name" required placeholder="Ej. Sofía Hernández" class="w-full px-4 py-2.5 rounded-xl bg-white border border-silver focus:border-gold focus:outline-none text-sm">
+                                </div>
+                                <div>
+                                    <label for="email" class="block text-xs font-bold text-ink mb-1.5">Correo electrónico</label>
+                                    <input type="email" id="email" required placeholder="sofia@ejemplo.com" class="w-full px-4 py-2.5 rounded-xl bg-white border border-silver focus:border-gold focus:outline-none text-sm">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="topic" class="block text-xs font-bold text-ink mb-1.5">Motivo de contacto</label>
+                                <select id="topic" class="w-full px-4 py-2.5 rounded-xl bg-white border border-silver focus:border-gold focus:outline-none text-sm">
+                                    <option value="Taller Escolar">Solicitar taller en escuela o universidad</option>
+                                    <option value="Consultoría Laboral">Asesoría sobre equidad laboral</option>
+                                    <option value="Voluntariado">Unirme como voluntaria/o</option>
+                                    <option value="Otro">Otro mensaje</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label for="message" class="block text-xs font-bold text-ink mb-1.5">Mensaje</label>
+                                <textarea id="message" rows="3" required placeholder="Cuéntanos cómo podemos colaborar juntos..." class="w-full px-4 py-2.5 rounded-xl bg-white border border-silver focus:border-gold focus:outline-none text-sm"></textarea>
+                            </div>
+
+                            <button type="submit" class="w-full py-3 rounded-xl gold-gradient text-white font-bold text-sm shadow-md hover:opacity-95 transition-opacity cursor-pointer">
+                                Enviar Mensaje <i class="fa-solid fa-paper-plane ml-1.5"></i>
+                            </button>
+                        </form>
+
+                        <!-- Mensaje de confirmación oculto -->
+                        <div id="contact-success" class="hidden text-center py-8 space-y-3">
+                            <div class="w-14 h-14 mx-auto rounded-full bg-white border-2 border-gold text-gold-dark flex items-center justify-center text-2xl">
+                                <i class="fa-solid fa-check"></i>
+                            </div>
+                            <h3 class="text-lg font-extrabold text-ink">¡Mensaje recibido con éxito!</h3>
+                            <p class="text-sm text-gray-600 max-w-md mx-auto">
+                                Gracias por escribir a <strong>Igualdad Global</strong>. Mya, Nohé o Zaid se pondrán en contacto contigo muy pronto.
+                            </p>
+                            <button onclick="resetContactForm()" class="px-5 py-2 rounded-full bg-white border border-silver text-xs font-bold text-ink hover:border-gold cursor-pointer">
+                                Enviar otro mensaje
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================================
+         7. FOOTER
+    ========================================================================== -->
+    <footer class="bg-ink text-white py-12 border-t-4 border-gold">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="text-center md:text-left">
+                <span class="text-lg font-extrabold tracking-wide text-gold">IGUALDAD GLOBAL</span>
+                <p class="text-xs text-gray-400 mt-1">
+                    Juntos por un futuro equitativo · Proyecto Educativo y Social sobre Igualdad de Género.
+                </p>
+            </div>
+
+            <div class="flex flex-wrap justify-center gap-6 text-xs text-gray-300">
+                <a href="#inicio" class="hover:text-gold transition-colors">Inicio</a>
+                <a href="#nosotros" class="hover:text-gold transition-colors">Nosotros</a>
+                <a href="#desarrollo" class="hover:text-gold transition-colors">Desarrollo</a>
+                <a href="#educacion" class="hover:text-gold transition-colors">ODS 5</a>
+                <a href="#contacto" class="hover:text-gold transition-colors">Contacto</a>
+            </div>
+
+            <p class="text-xs text-gray-400">
+                © 2026 Igualdad Global · Mya, Nohé & Zaid.
+            </p>
+        </div>
+    </footer>
+
+    <!-- =========================================================================
+         MODAL DE DETALLE DE PROYECTO
+    ========================================================================== -->
+    <div id="project-modal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-7 gold-border shadow-2xl relative animate-float" style="animation: none;">
+            <button onclick="closeProjectModal()" aria-label="Cerrar ventana" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-pastel-50 border border-silver hover:border-gold text-ink flex items-center justify-center cursor-pointer">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <span id="modal-category" class="px-3 py-1 rounded-full bg-pastel-100 text-gold-dark text-xs font-bold uppercase">Categoría</span>
+            <h3 id="modal-title" class="text-2xl font-extrabold text-ink mt-3">Título del Proyecto</h3>
+            <p id="modal-desc" class="text-sm text-gray-600 mt-3 leading-relaxed">Descripción detallada...</p>
+            <div class="mt-5 p-4 rounded-2xl bg-pastel-50 border border-pastel-200">
+                <span class="block text-xs font-bold text-ink mb-1"><i class="fa-solid fa-bullseye text-gold mr-1.5"></i>Impacto Esperado:</span>
+                <p id="modal-impact" class="text-xs text-gray-700">Detalle del impacto...</p>
+            </div>
+            <div class="mt-6 flex justify-end">
+                <button onclick="closeProjectModal()" class="px-6 py-2.5 rounded-full gold-gradient text-white text-xs font-bold cursor-pointer">
+                    Entendido
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast de notificación discreta -->
+    <div id="toast-notification" class="hidden fixed bottom-5 right-5 z-50 bg-ink text-white border border-gold px-4 py-2.5 rounded-xl text-xs font-medium shadow-lg">
+        Notificación
+    </div>
+
+    <!-- =========================================================================
+         JAVASCRIPT DE INTERACTIVIDAD
+    ========================================================================== -->
+    <script>
+        // 1. Menú Móvil
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // 2. Datos de Proyectos de Desarrollo sobre Igualdad de Género
+        const projectsData = [
+            {
+                id: 1,
+                category: 'educacion',
+                categoryLabel: 'Educación',
+                icon: 'fa-flask',
+                title: 'Niñas en Ciencia y Tecnología (STEM)',
+                summary: 'Mentorías y clubes de robótica y programación para incentivar vocaciones científicas en niñas y jóvenes.',
+                impact: 'Incremento del 40% en la inscripción de alumnas a clubes tecnológicos en escuelas aliadas.',
+                lead: 'Mya Nutella & Zaid Zida'
+            },
+            {
+                id: 2,
+                category: 'trabajo',
+                categoryLabel: 'Trabajo',
+                icon: 'fa-coins',
+                title: 'Observatorio de Brecha Salarial',
+                summary: 'Herramienta abierta de transparencia que ayuda a organizaciones a auditar y nivelar salarios por puesto.',
+                impact: 'Más de 18 empresas locales adoptaron tabuladores salariales equitativos sin sesgo de género.',
+                lead: 'Zaid Zida'
+            },
+            {
+                id: 3,
+                category: 'comunidad',
+                categoryLabel: 'Comunidad',
+                icon: 'fa-house-chimney-heart',
+                title: 'Corresponsabilidad en el Hogar',
+                summary: 'Campaña práctica y guías familiares para repartir equitativamente las labores domésticas y de cuidado.',
+                impact: 'Distribución de más de 5,000 calendarios familiares de tareas compartidas.',
+                lead: 'Nohé Noeah'
+            },
+            {
+                id: 4,
+                category: 'educacion',
+                categoryLabel: 'Educación',
+                icon: 'fa-book-open-reader',
+                title: 'Aulas Libres de Estereotipos',
+                summary: 'Capacitación docente y cuentos ilustrados donde niñas y niños eligen sus metas sin etiquetas.',
+                impact: '45 escuelas capacitadas con materiales pedagógicos inclusivos.',
+                lead: 'Nohé Noeah & Mya Nutella'
+            },
+            {
+                id: 5,
+                category: 'trabajo',
+                categoryLabel: 'Trabajo',
+                icon: 'fa-crown',
+                title: 'Liderazgo Femenino y Emprendimiento',
+                summary: 'Red de apoyo financiero, capacitación digital y mentoría para mujeres emprendedoras.',
+                impact: '130 proyectos liderados por mujeres impulsados con herramientas digitales.',
+                lead: 'Mya Nutella'
+            },
+            {
+                id: 6,
+                category: 'comunidad',
+                categoryLabel: 'Comunidad',
+                icon: 'fa-shield-heart',
+                title: 'Nuevas Masculinidades y Prevención',
+                summary: 'Círculos de diálogo con jóvenes sobre empatía, gestión emocional y relaciones sanas libre de violencia.',
+                impact: 'Más de 3,200 jóvenes participantes en jornadas comunitarias.',
+                lead: 'Nohé Noeah & Zaid Zida'
+            }
+        ];
+
+        function renderProjects(filter = 'todos') {
+            const grid = document.getElementById('projects-grid');
+            grid.innerHTML = '';
+
+            const filtered = filter === 'todos' 
+                ? projectsData 
+                : projectsData.filter(p => p.category === filter);
+
+            filtered.forEach(project => {
+                const card = document.createElement('article');
+                card.className = 'bg-white rounded-3xl p-7 silver-border card-hover flex flex-col justify-between';
+                card.innerHTML = `
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3 py-1 rounded-full bg-pastel-100 text-gold-dark text-xs font-bold">
+                                ${project.categoryLabel}
+                            </span>
+                            <div class="w-10 h-10 rounded-2xl bg-pastel-50 border border-gold/40 text-gold-dark flex items-center justify-center">
+                                <i class="fa-solid ${project.icon}"></i>
+                            </div>
+                        </div>
+                        <h3 class="text-lg font-extrabold text-ink leading-snug">${project.title}</h3>
+                        <p class="text-sm text-gray-600 mt-2.5 leading-relaxed">${project.summary}</p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-gray-100 flex items-center justify-between">
+                        <span class="text-[11px] font-medium text-gray-500">Coordina: ${project.lead}</span>
+                        <button onclick="openProjectModal(${project.id})" class="text-xs font-bold text-gold-dark hover:underline flex items-center gap-1 cursor-pointer">
+                            Ver detalle <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                        </button>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function filterProjects(category, btn) {
+            document.querySelectorAll('.filter-btn').forEach(b => {
+                b.className = 'filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-white border border-silver text-ink hover:border-gold cursor-pointer transition-all';
+            });
+            btn.className = 'filter-btn px-4 py-2 rounded-full text-xs font-bold gold-gradient text-white shadow-sm cursor-pointer transition-all';
+            renderProjects(category);
+        }
+
+        function openProjectModal(id) {
+            const project = projectsData.find(p => p.id === id);
+            if (!project) return;
+            document.getElementById('modal-category').textContent = project.categoryLabel;
+            document.getElementById('modal-title').textContent = project.title;
+            document.getElementById('modal-desc').textContent = project.summary;
+            document.getElementById('modal-impact').textContent = project.impact;
+            document.getElementById('project-modal').classList.remove('hidden');
+        }
+
+        function closeProjectModal() {
+            document.getElementById('project-modal').classList.add('hidden');
+        }
+
+        // 3. Quiz Interactivo sobre Igualdad de Género
+        const quizQuestions = [
+            {
+                question: "¿Qué objetivo de la Agenda 2030 de la ONU está dedicado exclusivamente a la Igualdad de Género?",
+                options: [
+                    "ODS 3: Salud y Bienestar",
+                    "ODS 5: Igualdad de Género y Empoderamiento",
+                    "ODS 10: Reducción de las Desigualdades"
+                ],
+                correct: 1,
+                explanation: "¡Correcto! El ODS 5 busca lograr la igualdad entre los géneros y empoderar a todas las mujeres y niñas."
+            },
+            {
+                question: "¿A qué se refiere el término 'corresponsabilidad en los cuidados'?",
+                options: [
+                    "A que solo las madres deben encargarse del hogar.",
+                    "Al reparto equitativo de las tareas domésticas y cuidado familiar entre mujeres y hombres.",
+                    "A contratar personal externo para todas las tareas."
+                ],
+                correct: 1,
+                explanation: "¡Exacto! Compartir las tareas del hogar permite que todas y todos tengan tiempo para desarrollarse profesional y personalmente."
+            },
+            {
+                question: "¿Qué significa 'igualdad salarial por trabajo de igual valor'?",
+                options: [
+                    "Que hombres y mujeres reciban la misma remuneración al desempeñar funciones equivalentes.",
+                    "Que todas las profesiones ganen exactamente lo mismo sin importar el puesto.",
+                    "Que se paguen bonos únicamente por antigüedad."
+                ],
+                correct: 0,
+                explanation: "¡Muy bien! Garantizar igual salario por trabajo de igual valor elimina la discriminación económica por razón de género."
+            }
+        ];
+
+        let currentQuizIdx = 0;
+        let quizScore = 0;
+        let answeredCurrent = false;
+
+        function loadQuizQuestion() {
+            answeredCurrent = false;
+            const q = quizQuestions[currentQuizIdx];
+            document.getElementById('quiz-progress').textContent = `Pregunta ${currentQuizIdx + 1} de ${quizQuestions.length}`;
+            document.getElementById('quiz-question').textContent = q.question;
+            document.getElementById('quiz-feedback').classList.add('hidden');
+            document.getElementById('quiz-next-btn').classList.add('hidden');
+            document.getElementById('quiz-restart-btn').classList.add('hidden');
+
+            const optionsContainer = document.getElementById('quiz-options');
+            optionsContainer.innerHTML = '';
+
+            q.options.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.className = 'w-full text-left p-4 rounded-2xl bg-white border border-silver hover:border-gold text-sm font-medium text-ink transition-all cursor-pointer flex items-center gap-3';
+                btn.innerHTML = `
+                    <span class="w-7 h-7 rounded-full bg-pastel-100 text-gold-dark font-bold text-xs flex items-center justify-center shrink-0">${String.fromCharCode(65 + idx)}</span>
+                    <span>${opt}</span>
+                `;
+                btn.onclick = () => selectQuizOption(idx, btn);
+                optionsContainer.appendChild(btn);
+            });
+        }
+
+        function selectQuizOption(selectedIdx, btnElement) {
+            if (answeredCurrent) return;
+            answeredCurrent = true;
+
+            const q = quizQuestions[currentQuizIdx];
+            const feedback = document.getElementById('quiz-feedback');
+            const allButtons = document.getElementById('quiz-options').querySelectorAll('button');
+
+            allButtons.forEach((b, i) => {
+                b.disabled = true;
+                if (i === q.correct) {
+                    b.classList.remove('border-silver', 'bg-white');
+                    b.classList.add('border-emerald-500', 'bg-emerald-50');
+                }
+            });
+
+            if (selectedIdx === q.correct) {
+                quizScore++;
+                feedback.className = 'mt-5 p-4 rounded-2xl text-xs sm:text-sm font-medium bg-emerald-50 border border-emerald-300 text-emerald-900';
+                feedback.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-600 mr-1.5"></i> ${q.explanation}`;
+            } else {
+                btnElement.classList.remove('border-silver', 'bg-white');
+                btnElement.classList.add('border-rose-400', 'bg-rose-50');
+                feedback.className = 'mt-5 p-4 rounded-2xl text-xs sm:text-sm font-medium bg-rose-50 border border-rose-300 text-rose-900';
+                feedback.innerHTML = `<i class="fa-solid fa-circle-info text-rose-600 mr-1.5"></i> ${q.explanation}`;
+            }
+
+            feedback.classList.remove('hidden');
+            document.getElementById('quiz-score-label').textContent = `Puntuación: ${quizScore} / ${quizQuestions.length}`;
+
+            if (currentQuizIdx < quizQuestions.length - 1) {
+                document.getElementById('quiz-next-btn').classList.remove('hidden');
+            } else {
+                document.getElementById('quiz-restart-btn').classList.remove('hidden');
+            }
+        }
+
+        function nextQuizQuestion() {
+            if (currentQuizIdx < quizQuestions.length - 1) {
+                currentQuizIdx++;
+                loadQuizQuestion();
+            }
+        }
+
+        function restartQuiz() {
+            currentQuizIdx = 0;
+            quizScore = 0;
+            document.getElementById('quiz-score-label').textContent = `Puntuación: 0 / ${quizQuestions.length}`;
+            loadQuizQuestion();
+        }
+
+        // 4. Formulario de Contacto
+        function handleContactSubmit(e) {
+            e.preventDefault();
+            document.getElementById('contact-form').classList.add('hidden');
+            document.getElementById('contact-success').classList.remove('hidden');
+            showToast('¡Formulario enviado a Igualdad Global!');
+        }
+
+        function resetContactForm() {
+            document.getElementById('contact-form').reset();
+            document.getElementById('contact-success').classList.add('hidden');
+            document.getElementById('contact-form').classList.remove('hidden');
+        }
+
+        // 5. Toast Notification
+        let toastTimeout;
+        function showToast(msg) {
+            const toast = document.getElementById('toast-notification');
+            toast.textContent = msg;
+            toast.classList.remove('hidden');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => toast.classList.add('hidden'), 2800);
+        }
+
+        // Inicialización al cargar
+        window.addEventListener('DOMContentLoaded', () => {
+            renderProjects('todos');
+            loadQuizQuestion();
+        });
+    </script>
+</body>
+</html>
